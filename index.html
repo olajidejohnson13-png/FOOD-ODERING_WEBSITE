@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FOODIE | Food Delivery</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+  <a class="logo" href="#">FOOD<span>IE.</span></a>
+  <a class="login-link" href="login.php">Login / Sign Up</a>
+  <button class="cart-btn" onclick="toggleCart()">
+    Cart <span id="cart-count">0</span>
+  </button>
+</header>
+
+<section class="hero">
+  <div class="hero-text">
+    <p class="tag">FRESH • HOT • DELICIOUS</p>
+    <h1>Good food.<br><span>Good mood.</span></h1>
+    <p>Your cravings, delivered. Find your favourite meals and enjoy every bite.</p>
+    <button onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">
+      Explore Menu ↓
+    </button>
+  </div>
+  <div class="hero-image">
+    <img src="jollof.jpg" alt="Jollof Rice">
+  </div>
+</section>
+
+<section class="menu-section" id="menu">
+  <div class="section-heading">
+    <div>
+      <p class="tag">MADE WITH LOVE</p>
+      <h2>Our Menu</h2>
+    </div>
+    <p>Choose your favourite</p>
+  </div>
+
+  <div class="food-grid">
+
+    <div class="food-card">
+      <img src="images/jollof.jpg" alt="Jollof Rice">
+      <div class="food-info">
+        <span class="category">RICE</span>
+        <h3>Jollof Rice</h3>
+        <p>Delicious Nigerian-style jollof rice.</p>
+        <div class="food-bottom">
+          <span class="price">₦3,500</span>
+          <button onclick="addToCart('Jollof Rice',3500)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="food-card">
+      <img src="images/meat-pie.jpg" alt="Meat Pie">
+      <div class="food-info">
+        <span class="category">SNACK</span>
+        <h3>Meat Pie</h3>
+        <p>Flaky pastry with tasty filling.</p>
+        <div class="food-bottom">
+          <span class="price">₦1,500</span>
+          <button onclick="addToCart('Meat Pie',1500)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="food-card">
+      <img src="images/fish-pie.jpg" alt="Fish Pie">
+      <div class="food-info">
+        <span class="category">SNACK</span>
+        <h3>Fish Pie</h3>
+        <p>A savoury fish-filled pastry.</p>
+        <div class="food-bottom">
+          <span class="price">₦1,500</span>
+          <button onclick="addToCart('Fish Pie',1500)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="food-card">
+      <img src="images/white-rice.jpg" alt="White Rice">
+      <div class="food-info">
+        <span class="category">RICE</span>
+        <h3>White Rice</h3>
+        <p>Steamed rice served your way.</p>
+        <div class="food-bottom">
+          <span class="price">₦3,000</span>
+          <button onclick="addToCart('White Rice',3000)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="food-card">
+      <img src="images/pizza.jpg" alt="Pizza">
+      <div class="food-info">
+        <span class="category">FAST FOOD</span>
+        <h3>Pizza</h3>
+        <p>Cheesy pizza with delicious toppings.</p>
+        <div class="food-bottom">
+          <span class="price">₦7,000</span>
+          <button onclick="addToCart('Pizza',7000)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="food-card">
+      <img src="images/taco.jpg" alt="Taco">
+      <div class="food-info">
+        <span class="category">FAST FOOD</span>
+        <h3>Taco</h3>
+        <p>Crunchy bites with tasty fillings.</p>
+        <div class="food-bottom">
+          <span class="price">₦3,000</span>
+          <button onclick="addToCart('Taco',3000)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="food-card">
+      <img src="images/shawarma.jpg" alt="Shawarma">
+      <div class="food-info">
+        <span class="category">FAST FOOD</span>
+        <h3>Shawarma</h3>
+        <p>Wrapped with chicken and fresh veggies.</p>
+        <div class="food-bottom">
+          <span class="price">₦4,000</span>
+          <button onclick="addToCart('Shawarma',4000)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="food-card">
+      <img src="images/egg-roll.jpg" alt="Egg Roll">
+      <div class="food-info">
+        <span class="category">SNACK</span>
+        <h3>Egg Roll</h3>
+        <p>A golden snack with egg inside.</p>
+        <div class="food-bottom">
+          <span class="price">₦1,000</span>
+          <button onclick="addToCart('Egg Roll',1000)">+</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CART PANEL -->
+<div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+
+<aside class="cart-panel" id="cart-panel">
+  <div class="cart-header">
+    <h2>Your Cart 🛒</h2>
+    <button onclick="toggleCart()" class="close-btn">✕</button>
+  </div>
+
+  <div id="cart-items"></div>
+
+  <div class="cart-footer">
+    <h3>Total: <span id="cart-total">₦0</span></h3>
+    <button class="checkout-btn" onclick="checkout()">Checkout</button>
+    <p class="demo-label">DEMO — No real orders or payments</p>
+  </div>
+</aside>
+
+<footer>
+  <a class="logo" href="#">FOOD<span>IE.</span></a>
+  <p>Good food, good mood.</p>
+  <p class="demo-label">Demo food ordering website</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
